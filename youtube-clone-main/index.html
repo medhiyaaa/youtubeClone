@@ -1,0 +1,1078 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Youtube</title>
+    <link rel="shortcut icon" href="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" type="image/x-icon">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Full-width container using Bootstrap -->
+    <div class="container-fluid">
+
+        <!-- Row with vertical padding and vertically centered items ,Padding on Y-axis -1rem (16px)-->
+        <div class="row py-3 align-items-center">
+            <!-- Left: Menu + Logo  On small screens (≥576px) and up, the column takes 3 out of 12 columns.-->
+            <!-- Column with responsive width, flexbox layout, and vertical alignment -->
+            <div class="col-sm-3 col-4 d-flex align-items-center">
+                <img src="images/menuIcon.png" alt="Menu" width="25" style="cursor: pointer;"
+                    class="d-block me-3 cursor-pointer" onclick="handleMenuToggle()">
+                <img width="90" height="24"
+                    src="https://upload.wikimedia.org/wikipedia/commons/b/b8/YouTube_Logo_2017.svg" alt="">
+            </div>
+
+            <!-- Center: Search bar + Mic (only visible on sm and up) -->
+            <div class="col d-none d-sm-flex align-items-center justify-content-center gap-3">
+                <!-- Search input with search icon inside -->
+                <!-- <div class="position-relative" style="width: 100%; max-width: 700px;">
+                    <input type="text" class="form-control rounded-pill ps-3 pe-5" placeholder="Search">
+                    <span class="position-absolute top-50 end-0 translate-middle-y me-3">
+                        <i class="bi bi-search"></i>
+                    </span>
+                </div> -->
+
+                <div class="position-relative" style="width: 100%; max-width: 700px;">
+                    <input type="text" class="form-control rounded-pill ps-3 pe-5" placeholder="Search">
+
+                    <!-- Vertical Divider -->
+                    <span class="position-absolute top-0 end-0"
+                        style="height: 100%; width: 1px; background-color: #ccc; margin-right: 45px;"></span>
+
+                    <!-- Search Icon with hover effect -->
+                    <span class="position-absolute top-50 end-0 translate-middle-y me-3" style="cursor: pointer;">
+                        <i class="bi bi-search fs-5 text-dark hover-effect"></i>
+                    </span>
+                </div>
+
+
+                <!-- Mic button -->
+                <div class="rounded-circle bg-light p-2 d-flex justify-content-center align-items-center"
+                    style="width: 40px; height: 40px;">
+                    <i class="bi bi-mic-fill"></i>
+                </div>
+            </div>
+
+            <!-- Right: Buttons & Icons -->
+            <div class="col-sm-3 col-8 d-flex justify-content-end align-items-center gap-3">
+                <!-- Search icon (visible only on XS) -->
+                <i class="bi bi-search d-sm-none d-block" style="font-size: 1.5rem;"></i>
+
+                <button class="btn btn-light rounded-pill d-flex align-items-center create-btn">
+                    <i class="bi bi-plus me-1"></i> Create
+                </button>
+
+                <!-- Notifications -->
+                <div class="d-none d-flex justify-content-center align-items-center rounded-circle p-2 hover-bg"
+                    style="width: 40px; height: 40px; cursor: pointer;">
+                    <i class="bi bi-bell fs-5 text-dark"></i>
+                </div>
+
+
+
+
+                <!-- User Profile -->
+                <img width="30" src="images/userIcon.png" alt="">
+            </div>
+        </div>
+
+
+    </div>
+
+    <!-- <div class="container-fluid">
+
+        <div class="row"> -->
+    <div class="container-fluid">
+        <div class="d-flex" style="min-height: 100vh;overflow:auto;">
+            <!-- " overflow: hidden;"> -->
+
+            <!-- Sidebar Wrapper -->
+            <div id="sidebar" class="d-none d-md-block" style="width: 200px;">
+                <!-- d-none d-md-block: Hides sidebar on small devices, shows on medium and larger. -->
+                <!-- Full Sidebar -->
+                <!-- <div id="fullSidebar" class="d-none;overflow:auto;"> -->
+                <!-- <div id="fullSidebar" class="d-none" style="overflow:auto; max-height: 100vh;"> -->
+                <!-- <div id="fullSidebar" class="d-block" style="position: sticky; top: 0; height: 100vh; overflow: auto;"> -->
+                <div id="fullSidebar" style="height: 100vh; overflow-y: auto;">
+
+                    <div class="row py-2 cursor-pointer menu-item ">
+                        <div class="col d-flex">
+                            <img width="25px" height="25px" class="me-4" src="images/homeIcon.png" alt="">
+                            <p class="d-md-block d-none m-0 p-0 ">Home</p>
+                        </div>
+                    </div>
+                    <!-- <div class="row py-2 cursor-pointer menu-item ">
+                        <div class="col d-flex">
+                            <img width="25px" height="25px" class="me-4" src="images/exploreIcon.png" alt="">
+                            <p class="d-md-block d-none m-0 p-0 ">Explore</p>
+                        </div>
+                    </div> -->
+                    <div class="row py-2 cursor-pointer menu-item ">
+                        <div class="col d-flex">
+                            <img width="25px" height="25px" class="me-4" src="images/short.svg" alt="">
+                            <p class="d-md-block d-none m-0 p-0 ">Shorts</p>
+                        </div>
+                    </div>
+                    <div class="row py-2 cursor-pointer menu-item ">
+                        <div class="col d-flex">
+                            <img width="25px" height="25px" class="me-4" src="images/subscriptionsIcon.png" alt="">
+                            <p class="d-md-block d-none m-0 p-0 ">Subscriptions</p>
+                        </div>
+                    </div>
+
+                    <hr>
+                    <div class="row py-2 menu-item ">
+                        <div class="col d-flex">
+                            <p class="m-0 p-0">You ></p>
+                        </div>
+                    </div>
+
+                    <div class="row py-2 cursor-pointer menu-item ">
+                        <div class="col d-flex align-items-center">
+                            <i class="bi bi-clock-history fs-4 me-4"></i>
+                            <p class="d-md-block d-none m-0">History</p>
+                        </div>
+                    </div>
+
+                    <div class="row py-2 cursor-pointer menu-item ">
+                        <div class="col d-flex">
+                            <img width="25px" height="25px" class="me-4" src="images/libraryIcon.png" alt="">
+                            <p class="d-md-block d-none m-0 p-0 ">Playlist</p>
+                        </div>
+                    </div>
+                    <div class="row py-2 cursor-pointer menu-item ">
+                        <div class="col d-flex align-items-center">
+                            <i class="bi bi-play-btn fs-4 me-4"></i>
+
+                            <p class="d-md-block d-none m-0  ">Your Videos</p>
+                        </div>
+                    </div>
+                    <div class="row py-2 cursor-pointer menu-item ">
+                        <div class="col d-flex align-items-center">
+                            <i class="bi bi-hand-thumbs-up fs-4 me-4"></i>
+                            <p class="d-md-block d-none m-0">Liked Videos</p>
+                        </div>
+                    </div>
+                    <div class="row py-2 cursor-pointer menu-item ">
+                        <div class="col d-flex">
+                            <img width="25px" height="25px" class="me-4" src="images/watchLater.png" alt="">
+                            <p class="d-md-block d-none m-0 p-0 ">Watch Later</p>
+                        </div>
+                    </div>
+
+                    <hr>
+                    <div class="row py-2 cursor-pointer menu-item ">
+                        <div class="col d-flex">
+                            <p class="d-md-block d-none m-0 p-0 ">Subscriptions</p>
+                        </div>
+                    </div>
+
+                    <div class="row py-2 cursor-pointer menu-item ">
+                        <div class="col d-flex">
+                            <img width="25px" height="25px" class="me-4 rounded-circle" src="images/bro.jpg" alt="">
+                            <p class="d-md-block d-none m-0 p-0">Brototype</p>
+                        </div>
+                    </div>
+
+                    <div class="row py-2 cursor-pointer menu-item ">
+                        <div class="col d-flex">
+                            <img width="25px" height="25px" class="me-4 rounded-circle" src="images/entry.jpg" alt="">
+                            <p class="d-md-block d-none m-0 p-0">Entry Coding</p>
+                        </div>
+                    </div>
+
+                    <div class="row py-2 cursor-pointer menu-item ">
+                        <div class="col d-flex">
+                            <img width="25px" height="25px" class="me-4 rounded-circle" src="images/sim.jpg" alt="">
+                            <p class="d-md-block d-none m-0 p-0">Simplilearn</p>
+                        </div>
+                    </div>
+
+                    <div class="row py-2 cursor-pointer menu-item ">
+                        <div class="col d-flex">
+                            <img width="25px" height="25px" class="me-4 rounded-circle" src="images/bro.jpg" alt="">
+                            <p class="d-md-block d-none m-0 p-0">Brototype</p>
+                        </div>
+                    </div>
+
+                    <hr>
+                    <div class="row py-2 cursor-pointer menu-item ">
+                        <div class="col d-flex">
+                            <p class="d-md-block d-none m-0 p-0 ">Explore</p>
+                        </div>
+                    </div>
+
+                    <div class="row py-2 cursor-pointer menu-item ">
+                        <div class="col d-flex">
+                            <img width="25px" height="25px" class="me-4 rounded-circle" src="images/bro.jpg" alt="">
+                            <p class="d-md-block d-none m-0 p-0">Brototype</p>
+                        </div>
+                    </div>
+
+                    <div class="row py-2 cursor-pointer menu-item ">
+                        <div class="col d-flex">
+                            <img width="25px" height="25px" class="me-4 rounded-circle" src="images/entry.jpg" alt="">
+                            <p class="d-md-block d-none m-0 p-0">Entry Coding</p>
+                        </div>
+                    </div>
+
+                    <div class="row py-2 cursor-pointer menu-item ">
+                        <div class="col d-flex">
+                            <img width="25px" height="25px" class="me-4 rounded-circle" src="images/sim.jpg" alt="">
+                            <p class="d-md-block d-none m-0 p-0">Simplilearn</p>
+                        </div>
+                    </div>
+
+                    <div class="row py-2 cursor-pointer menu-item ">
+                        <div class="col d-flex">
+                            <img width="25px" height="25px" class="me-4 rounded-circle" src="images/bro.jpg" alt="">
+                            <p class="d-md-block d-none m-0 p-0">Brototype</p>
+                        </div>
+                    </div>
+                    <div class="row py-2 cursor-pointer menu-item ">
+                        <div class="col d-flex">
+                            <img width="25px" height="25px" class="me-4 rounded-circle" src="images/bro.jpg" alt="">
+                            <p class="d-md-block d-none m-0 p-0">Brototype</p>
+                        </div>
+                    </div>
+                    <div class="row py-2 cursor-pointer menu-item ">
+                        <div class="col d-flex">
+                            <img width="25px" height="25px" class="me-4 rounded-circle" src="images/bro.jpg" alt="">
+                            <p class="d-md-block d-none m-0 p-0">Brototype</p>
+                        </div>
+                    </div>
+                    <div class="row py-2 cursor-pointer menu-item ">
+                        <div class="col d-flex">
+                            <img width="25px" height="25px" class="me-4 rounded-circle" src="images/bro.jpg" alt="">
+                            <p class="d-md-block d-none m-0 p-0">Brototype</p>
+                        </div>
+                    </div>
+
+                    <hr>
+                    <div class="row py-2 cursor-pointer menu-item ">
+                        <div class="col d-flex">
+                            <p class="d-md-block d-none m-0 p-0 ">Settings</p>
+                        </div>
+                    </div>
+
+                    <div class="row py-2 cursor-pointer menu-item ">
+                        <div class="col d-flex">
+                            <img width="25px" height="25px" class="me-4 rounded-circle" src="images/bro.jpg" alt="">
+                            <p class="d-md-block d-none m-0 p-0">Report History</p>
+                        </div>
+                    </div>
+                    <div class="row py-2 cursor-pointer menu-item ">
+                        <div class="col d-flex">
+                            <img width="25px" height="25px" class="me-4 rounded-circle" src="images/bro.jpg" alt="">
+                            <p class="d-md-block d-none m-0 p-0">Help</p>
+                        </div>
+                    </div>
+                    <div class="row py-2 cursor-pointer menu-item ">
+                        <div class="col d-flex">
+                            <img width="25px" height="25px" class="me-4 rounded-circle" src="images/bro.jpg" alt="">
+                            <p class="d-md-block d-none m-0 p-0">Send Feedback</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mini Sidebar -->
+                <div id="miniMenu" class="d-none d-flex flex-column align-items-start pt-3 ps-3">
+                    <!-- Mini icons -->
+                    <img src="images/homeIcon.png" width="25" class="my-3" style="cursor:pointer;" />
+                    <img src="images/exploreIcon.png" width="25" class="my-3" style="cursor:pointer;" />
+                    <img src="images/short.svg" width="25" class="my-3" style="cursor:pointer;" />
+                    <img src="images/subscriptionsIcon.png" width="25" class="my-3" style="cursor:pointer;" />
+                </div>
+            </div>
+
+            <!-- Video Content -->
+            <!-- <div id="videoContent" class="col-12 col-md px-3"> -->
+            <div id="videoContent" class="col-12 col-md px-3" style="overflow-y: auto; height: 100vh;">
+
+                <!-- class="col-md-10 col-12 col-sm-11"> -->
+                <div class="row my-1 py-1">
+                    <div class="col d-flex overflow-auto flex-nowrap ">
+                        <span class="border rounded-2 px-2 py-1 mx-1 bg-dark text-white"
+                            style="cursor:pointer">All</span>
+                        <span class="border rounded-2 px-2 bg-secondary bg-opacity-25 mx-1 py-1"
+                            style="cursor:pointer">Music</span>
+                        <span class="border rounded-2 px-2 bg-secondary bg-opacity-25 mx-1 py-1"
+                            style="cursor:pointer">Live</span>
+                        <span class="border rounded-2 px-2 bg-secondary bg-opacity-25 mx-1 py-1"
+                            style="cursor:pointer">News</span>
+                        <span class="border rounded-2 px-2 bg-secondary bg-opacity-25 mx-1 py-1"
+                            style="cursor:pointer">Tamil </span>
+                        <span class="border rounded-2 px-2 bg-secondary bg-opacity-25 mx-1 py-1"
+                            style="cursor:pointer">Web </span>
+                        <span class="border rounded-2 px-2 bg-secondary bg-opacity-25 mx-1 py-1"
+                            style="cursor:pointer">Programming</span>
+                        <span class="border rounded-2 px-2 bg-secondary bg-opacity-25 mx-1 py-1"
+                            style="cursor:pointer">Watched</span>
+                        <span class="border rounded-2 px-2 bg-secondary bg-opacity-25 mx-1 py-1"
+                            style="cursor:pointer">New </span>
+                    </div>
+                </div>
+
+                <div class="row my-3">
+                    <div class="col-lg-4 col-md-6 col-sm-12 pb-4">
+                        <div class="card border-0">
+                            <!-- Video -->
+                            <div class="ratio ratio-16x9 rounded-top overflow-hidden">
+                                <iframe src="https://www.youtube.com/embed/ELGjEHefi4w?si=AKGALz0ARzUvyFa-"
+                                    title="YouTube video player" allowfullscreen frameborder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    referrerpolicy="strict-origin-when-cross-origin">
+                                </iframe>
+                            </div>
+
+                            <!-- Channel Info -->
+                            <div class="card-body d-flex p-2">
+                                <img class="rounded-circle me-2" width="40" height="40" src="images/366f0ca4f3546a6e34f8c5730658616c.jpg" alt="">
+
+                                <div class="overflow-hidden">
+                                    <!-- Title -->
+                                    <p class="fw-bold mb-1 text-truncate-2">
+                                        How to Become an $300K AI Engineer in 2025 (complete roadmap)
+                                    </p>
+
+                                    <!-- Subtext -->
+                                    <p class="mb-0 fw-medium">Sundas Khalid</p>
+
+                                    <!-- Views and Date -->
+                                    <p class="text-muted mb-0 small">133K views • 5 months ago</p>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="col-lg-4 col-md-6 col-sm-12 pb-4">
+                        <div class="card border-0">
+                            <!-- Video -->
+                            <div class="ratio ratio-16x9 rounded-top overflow-hidden">
+                                <iframe src="https://www.youtube.com/embed/ssX0B6sg_BQ?si=StW1M74IjYCoe050"
+                                    title="YouTube video player" allowfullscreen frameborder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    referrerpolicy="strict-origin-when-cross-origin">
+                                </iframe>
+                            </div>
+
+                            <!-- Channel Info -->
+                            <div class="card-body d-flex p-2">
+                                <img class="rounded-circle me-2" width="40" height="40" src="images/366f0ca4f3546a6e34f8c5730658616c.jpg" alt="">
+
+                                <div class="overflow-hidden">
+                                    <!-- Title -->
+                                    <p class="fw-bold mb-1 text-truncate-2">
+                                        Office Tour | A Day in the Life of a Software Engineer
+                                    </p>
+
+                                    <!-- Subtext -->
+                                    <p class="mb-0 fw-medium">Brian Ruiz</p>
+
+                                    <!-- Views and Date -->
+                                    <p class="text-muted mb-0 small">2M views • 2 years ago</p>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="col-lg-4 col-md-6 col-sm-12 pb-4">
+                        <div class="card border-0">
+                            <!-- Video -->
+                            <div class="ratio ratio-16x9 rounded-top overflow-hidden">
+                                <iframe src="https://www.youtube.com/embed/mwHu0oXh0ds?si=Q-pDNa_MhYLPw6LI"
+                                    title="YouTube video player" allowfullscreen frameborder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    referrerpolicy="strict-origin-when-cross-origin">
+                                </iframe>
+                            </div>
+
+                            <!-- Channel Info -->
+                            <div class="card-body d-flex p-2">
+                                <img class="rounded-circle me-2" width="40" height="40" src="images/366f0ca4f3546a6e34f8c5730658616c.jpg" alt="">
+
+                                <div class="overflow-hidden">
+                                    <!-- Title -->
+                                    <p class="fw-bold mb-1 text-truncate-2">
+                                        Grind Leetcode or Build Projects?
+                                    </p>
+
+                                    <!-- Subtext -->
+                                    <p class="mb-0 fw-medium">Sahil &amp; Sarra</p>
+
+                                    <!-- Views and Date -->
+                                    <p class="text-muted mb-0 small">168K views • 1 month ago</p>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-sm-12 pb-4">
+                        <div class="card border-0">
+                            <!-- Video -->
+                            <div class="ratio ratio-16x9 rounded-top overflow-hidden">
+                                <iframe src="https://www.youtube.com/embed/zls4a7I_qaM?si=k33vzJ4-5JUllGlH"
+                                    title="YouTube video player" allowfullscreen frameborder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    referrerpolicy="strict-origin-when-cross-origin">
+                                </iframe>
+                            </div>
+
+                            <!-- Channel Info -->
+                            <div class="card-body d-flex p-2">
+                                <img class="rounded-circle me-2" width="40" height="40" src="images/366f0ca4f3546a6e34f8c5730658616c.jpg" alt="">
+
+                                <div class="overflow-hidden">
+                                    <!-- Title -->
+                                    <p class="fw-bold mb-1 text-truncate-2">
+                                        My journey to success | Aishwarya Rajesh | TEDxIIMTrichy
+                                    </p>
+
+                                    <!-- Subtext -->
+                                    <p class="mb-0 fw-medium">TEDx Talks</p>
+
+                                    <!-- Views and Date -->
+                                    <p class="text-muted mb-0 small">9.3M views • 5 years ago</p>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-sm-12 pb-4">
+                        <div class="card border-0">
+                            <!-- Video -->
+                            <div class="ratio ratio-16x9 rounded-top overflow-hidden">
+                                <iframe src="https://www.youtube.com/embed/hSYe3dZnrnw?si=ApUEFEHDRVwKmZVM"
+                                    title="YouTube video player" allowfullscreen frameborder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    referrerpolicy="strict-origin-when-cross-origin">
+                                </iframe>
+                            </div>
+
+                            <!-- Channel Info -->
+                            <div class="card-body d-flex p-2">
+                                <img class="rounded-circle me-2" width="40" height="40" src="images/366f0ca4f3546a6e34f8c5730658616c.jpg" alt="">
+
+                                <div class="overflow-hidden">
+                                    <!-- Title -->
+                                    <p class="fw-bold mb-1 text-truncate-2">
+                                        The REAL Story of My IIM Journey | Mistakes, Strategy & Success!
+                                    </p>
+
+                                    <!-- Subtext -->
+                                    <p class="mb-0 fw-medium">Learn with Alex</p>
+
+                                    <!-- Views and Date -->
+                                    <p class="text-muted mb-0 small">28K views • 4 days ago</p>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-sm-12 pb-4">
+                        <div class="card border-0">
+                            <!-- Video -->
+                            <div class="ratio ratio-16x9 rounded-top overflow-hidden">
+                                <iframe src="https://www.youtube.com/embed/bo47JoSxl1s?si=tPL3PBvPDHCmPc08"
+                                    title="YouTube video player" allowfullscreen frameborder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    referrerpolicy="strict-origin-when-cross-origin">
+                                </iframe>
+                            </div>
+
+                            <!-- Channel Info -->
+                            <div class="card-body d-flex p-2">
+                                <img class="rounded-circle me-2" width="40" height="40" src="images/366f0ca4f3546a6e34f8c5730658616c.jpg" alt="">
+
+                                <div class="overflow-hidden">
+                                    <!-- Title -->
+                                    <p class="fw-bold mb-1 text-truncate-2">
+                                        The ONLY way to become fluent in ENGLISH
+                                    </p>
+
+                                    <!-- Subtext -->
+                                    <p class="mb-0 fw-medium">Volka English</p>
+
+                                    <!-- Views and Date -->
+                                    <p class="text-muted mb-0 small">2.5M views • 3 months ago</p>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-sm-12 pb-4">
+                        <div class="card border-0">
+                            <!-- Video -->
+                            <div class="ratio ratio-16x9 rounded-top overflow-hidden">
+                                <iframe src="https://www.youtube.com/embed/IeUZmBVPmDg?si=PsY__F3sLZ8FtrT4"
+                                    title="YouTube video player" allowfullscreen frameborder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    referrerpolicy="strict-origin-when-cross-origin">
+                                </iframe>
+                            </div>
+
+                            <!-- Channel Info -->
+                            <div class="card-body d-flex p-2">
+                                <img class="rounded-circle me-2" width="40" height="40" src="images/366f0ca4f3546a6e34f8c5730658616c.jpg" alt="">
+
+                                <div class="overflow-hidden">
+                                    <!-- Title -->
+                                    <p class="fw-bold mb-1 text-truncate-2">
+                                        Google Bangalore Office | Campus Tour
+                                    </p>
+
+                                    <!-- Subtext -->
+                                    <p class="mb-0 fw-medium">Himanshu Gupta</p>
+
+                                    <!-- Views and Date -->
+                                    <p class="text-muted mb-0 small">494K views • 11 months ago</p>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-sm-12 pb-4">
+                        <div class="card border-0">
+                            <!-- Video -->
+                            <div class="ratio ratio-16x9 rounded-top overflow-hidden">
+                                <iframe src="https://www.youtube.com/embed/KT1r1qk_SWY?si=b3rrLPfd4oc5cnaf"
+                                    title="YouTube video player" allowfullscreen frameborder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    referrerpolicy="strict-origin-when-cross-origin">
+                                </iframe>
+                            </div>
+
+                            <!-- Channel Info -->
+                            <div class="card-body d-flex p-2">
+                                <img class="rounded-circle me-2" width="40" height="40" src="images/366f0ca4f3546a6e34f8c5730658616c.jpg" alt="">
+
+                                <div class="overflow-hidden">
+                                    <!-- Title -->
+                                    <p class="fw-bold mb-1 text-truncate-2">
+                                        Coding was hard until I learned this
+                                    </p>
+
+                                    <!-- Subtext -->
+                                    <p class="mb-0 fw-medium">Sajjaad Khader</p>
+
+                                    <!-- Views and Date -->
+                                    <p class="text-muted mb-0 small">1.9M views • 11 days ago</p>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-sm-12 pb-4">
+                        <div class="card border-0">
+                            <!-- Video -->
+                            <div class="ratio ratio-16x9 rounded-top overflow-hidden">
+                                <iframe src="https://www.youtube.com/embed/gnQZ4kov8tM?si=vlRm1twtJ2S9Ah6j"
+                                    title="YouTube video player" allowfullscreen frameborder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    referrerpolicy="strict-origin-when-cross-origin">
+                                </iframe>
+                            </div>
+
+                            <!-- Channel Info -->
+                            <div class="card-body d-flex p-2">
+                                <img class="rounded-circle me-2" width="40" height="40" src="images/366f0ca4f3546a6e34f8c5730658616c.jpg" alt="">
+
+                                <div class="overflow-hidden">
+                                    <!-- Title -->
+                                    <p class="fw-bold mb-1 text-truncate-2">
+                                        Band 9 Level IELTS Quiz: Can You Beat Both Students?
+                                    </p>
+
+                                    <!-- Subtext -->
+                                    <p class="mb-0 fw-medium">IELTS Advantage</p>
+
+                                    <!-- Views and Date -->
+                                    <p class="text-muted mb-0 small">2.8M views • 6 months ago</p>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-sm-12 pb-4">
+                        <div class="card border-0">
+                            <!-- Video -->
+                            <div class="ratio ratio-16x9 rounded-top overflow-hidden">
+                                <iframe src="https://www.youtube.com/embed/pX2zvfD6GCY?si=j4GeFQsWZM8tu0pi"
+                                    title="YouTube video player" allowfullscreen frameborder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    referrerpolicy="strict-origin-when-cross-origin">
+                                </iframe>
+                            </div>
+
+                            <!-- Channel Info -->
+                            <div class="card-body d-flex p-2">
+                                <img class="rounded-circle me-2" width="40" height="40" src="images/366f0ca4f3546a6e34f8c5730658616c.jpg" alt="">
+
+                                <div class="overflow-hidden">
+                                    <!-- Title -->
+                                    <p class="fw-bold mb-1 text-truncate-2">
+                                        Zuckerberg and Senator Hawley clash in fiery child safety hearing
+                                    </p>
+
+                                    <!-- Subtext -->
+                                    <p class="mb-0 fw-medium">The Independent</p>
+
+                                    <!-- Views and Date -->
+                                    <p class="text-muted mb-0 small">1.5M views • 1 year ago</p>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileSidebar">
+        <div class="offcanvas-header">
+            <div class="col-sm-3 col-4 d-flex align-items-center">
+                <img src="images/menuIcon.png" alt="Menu" width="25" class="me-3" onclick="hidemobilepopup()">
+                <img width="90" height="24"
+                    src="https://upload.wikimedia.org/wikipedia/commons/b/b8/YouTube_Logo_2017.svg" alt="">
+            </div>
+
+        </div>
+        <div class="offcanvas-body">
+            <!-- ✅ Your full menu copied inside -->
+            <div class="row py-2 menu-item ">
+                <div class="col d-flex">
+                    <img width="25px" height="25px" class="me-4" src="images/homeIcon.png" alt="">
+                    <p class="m-0 p-0">Home</p>
+                </div>
+            </div>
+
+
+            <div class="row py-2 menu-item ">
+                <div class="col d-flex">
+                    <img width="25px" height="25px" class="me-4" src="images/short.svg" alt="">
+                    <p class="m-0 p-0">Shorts</p>
+                </div>
+            </div>
+
+            <div class="row py-2 menu-item ">
+                <div class="col d-flex">
+                    <img width="25px" height="25px" class="me-4" src="images/subscriptionsIcon.png" alt="">
+                    <p class="m-0 p-0">Subscriptions</p>
+                </div>
+            </div>
+
+            <div class="row py-2 menu-item ">
+                <div class="col d-flex">
+                    <p class="m-0 p-0">You ></p>
+                </div>
+            </div>
+
+            <div class="row py-2 cursor-pointer menu-item ">
+                <div class="col d-flex align-items-center">
+                    <i class="bi bi-clock-history fs-4 me-4"></i>
+                    <p class="m-0 ">History</p>
+                </div>
+            </div>
+
+            <div class="row py-2 cursor-pointer menu-item ">
+                <div class="col d-flex">
+                    <img width="25px" height="25px" class="me-4" src="images/libraryIcon.png" alt="">
+                    <p class="m-0  p-0 ">Playlist</p>
+                </div>
+            </div>
+            <div class="row py-2 cursor-pointer menu-item ">
+                <div class="col d-flex align-items-center">
+                    <i class="bi bi-play-btn fs-4 me-4"></i>
+
+                    <p class="m-0   ">Your Videos</p>
+                </div>
+            </div>
+            <div class="row py-2 cursor-pointer menu-item ">
+                <div class="col d-flex align-items-center">
+                    <i class="bi bi-hand-thumbs-up fs-4 me-4"></i>
+                    <p class="m-0 ">Liked Videos</p>
+                </div>
+            </div>
+            <div class="row py-2 cursor-pointer menu-item ">
+                <div class="col d-flex">
+                    <img width="25px" height="25px" class="me-4" src="images/watchLater.png" alt="">
+                    <p class="m-0  p-0 ">Watch Later</p>
+                </div>
+            </div>
+
+            <hr>
+            <div class="row py-2 cursor-pointer menu-item ">
+                <div class="col d-flex">
+                    <p class="m-0  p-0 ">Subscriptions</p>
+                </div>
+            </div>
+
+            <div class="row py-2 cursor-pointer menu-item ">
+                <div class="col d-flex">
+                    <img width="25px" height="25px" class="me-4 rounded-circle" src="images/bro.jpg" alt="">
+                    <p class="m-0  p-0">Brototype</p>
+                </div>
+            </div>
+
+            <div class="row py-2 cursor-pointer menu-item ">
+                <div class="col d-flex">
+                    <img width="25px" height="25px" class="me-4 rounded-circle" src="images/entry.jpg" alt="">
+                    <p class="m-0  p-0">Entry Coding</p>
+                </div>
+            </div>
+
+            <div class="row py-2 cursor-pointer menu-item ">
+                <div class="col d-flex">
+                    <img width="25px" height="25px" class="me-4 rounded-circle" src="images/sim.jpg" alt="">
+                    <p class="m-0  p-0">Simplilearn</p>
+                </div>
+            </div>
+
+            <div class="row py-2 cursor-pointer menu-item ">
+                <div class="col d-flex">
+                    <img width="25px" height="25px" class="me-4 rounded-circle" src="images/bro.jpg" alt="">
+                    <p class="m-0  p-0">Brototype</p>
+                </div>
+            </div>
+
+            <hr>
+            <div class="row py-2 cursor-pointer menu-item ">
+                <div class="col d-flex">
+                    <p class="m-0  p-0 ">Explore</p>
+                </div>
+            </div>
+
+            <div class="row py-2 cursor-pointer menu-item ">
+                <div class="col d-flex">
+                    <img width="25px" height="25px" class="me-4 rounded-circle" src="images/bro.jpg" alt="">
+                    <p class="m-0  p-0">Brototype</p>
+                </div>
+            </div>
+
+            <div class="row py-2 cursor-pointer menu-item ">
+                <div class="col d-flex">
+                    <img width="25px" height="25px" class="me-4 rounded-circle" src="images/entry.jpg" alt="">
+                    <p class="m-0 p-0">Entry Coding</p>
+                </div>
+            </div>
+
+            <div class="row py-2 cursor-pointer menu-item ">
+                <div class="col d-flex">
+                    <img width="25px" height="25px" class="me-4 rounded-circle" src="images/sim.jpg" alt="">
+                    <p class="m-0 p-0">Simplilearn</p>
+                </div>
+            </div>
+
+            <div class="row py-2 cursor-pointer menu-item ">
+                <div class="col d-flex">
+                    <img width="25px" height="25px" class="me-4 rounded-circle" src="images/bro.jpg" alt="">
+                    <p class="m-0 p-0">Brototype</p>
+                </div>
+            </div>
+            <div class="row py-2 cursor-pointer menu-item ">
+                <div class="col d-flex">
+                    <img width="25px" height="25px" class="me-4 rounded-circle" src="images/bro.jpg" alt="">
+                    <p class="m-0 p-0">Brototype</p>
+                </div>
+            </div>
+            <div class="row py-2 cursor-pointer menu-item ">
+                <div class="col d-flex">
+                    <img width="25px" height="25px" class="me-4 rounded-circle" src="images/bro.jpg" alt="">
+                    <p class="m-0 p-0">Brototype</p>
+                </div>
+            </div>
+            <div class="row py-2 cursor-pointer menu-item ">
+                <div class="col d-flex">
+                    <img width="25px" height="25px" class="me-4 rounded-circle" src="images/bro.jpg" alt="">
+                    <p class="m-0 p-0">Brototype</p>
+                </div>
+            </div>
+            <hr>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+        crossorigin="anonymous"></script>
+    <script>
+        //   let isMini = false;
+
+        //   function handleMenuToggle() {
+        //     const isMobile = window.innerWidth < 576;
+
+        //     if (isMobile) {
+        //       const sidebar = new bootstrap.Offcanvas(document.getElementById("mobileSidebar"));
+        //       sidebar.show();
+        //     } else {
+        //       const full = document.getElementById("fullSidebar");
+        //       const mini = document.getElementById("miniMenu");
+
+        //       if (isMini) {
+        //         full.classList.remove("d-none");
+        //         full.hide();
+        //         mini.classList.add("d-none");
+        //         document.body.style.paddingLeft = "200px";
+        //       } else {
+        //         full.classList.add("d-none");
+        //         mini.classList.remove("d-none");
+        //         mini.classList.add("d-flex");
+        //         document.body.style.paddingLeft = "70px";
+        //       }
+
+        //       isMini = !isMini;
+        //     }
+        //   }
+        // let isMini = false;
+
+        // function handleMenuToggle() {
+        //   const isMobile = window.innerWidth < 576;
+
+        //   if (isMobile) {
+        //     const sidebar = new bootstrap.Offcanvas(document.getElementById("mobileSidebar"));
+        //     sidebar.show();
+        //   } else {
+        //     const full = document.getElementById("fullSidebar");
+        //     const mini = document.getElementById("miniMenu");
+
+        //     if (isMini) {
+        //       // Show full, hide mini
+        //       full.classList.remove("d-none");
+        //       mini.classList.add("d-none");
+        //       mini.classList.remove("d-flex");
+
+        //       document.body.style.paddingLeft = "200px"; // optional if using flex layout
+        //     } else {
+        //       // Show mini, hide full
+        //       full.classList.add("d-none");
+        //       mini.classList.remove("d-none");
+        //       mini.classList.add("d-flex");
+
+        //       document.body.style.paddingLeft = "70px"; // optional
+        //     }
+
+        //     isMini = !isMini;
+        //   }
+        // }
+
+    </script>
+    <script>
+        //   let isMini = false;
+
+        //   function handleMenuToggle() {
+        //     const isMobile = window.innerWidth < 576;
+
+        //     if (isMobile) {
+        //       const sidebar = new bootstrap.Offcanvas(document.getElementById("mobileSidebar"));
+        //       sidebar.show();
+        //     } else {
+        //       const full = document.getElementById("fullSidebar");
+        //       const mini = document.getElementById("miniMenu");
+
+        //     //   if (isMini) {
+        //     //     // show full
+        //     //     full.classList.remove("d-none");
+        //     //     mini.classList.add("d-none");
+        //     //     mini.classList.remove("d-flex");
+        //     //   } else {
+        //     //     // show mini
+        //     //     full.classList.add("d-none");
+        //     //     mini.classList.remove("d-none");
+        //     //     mini.classList.add("d-flex");
+        //     //   }
+
+        //       if (isMini) {
+        //   full.classList.remove("d-none");
+        //   mini.classList.add("d-none");
+        //   mini.classList.remove("d-md-flex");
+        // } else {
+        //   full.classList.add("d-none");
+        //   mini.classList.remove("d-none");
+        //   mini.classList.add("d-md-flex");
+        // }
+
+        //       isMini = !isMini;
+        //     }
+        //   }
+
+        // let isMini = false;
+
+        // function handleMenuToggle() {
+        //     const isMobile = window.innerWidth < 576;
+
+        //     if (isMobile) {
+        //         const sidebar = new bootstrap.Offcanvas(document.getElementById("mobileSidebar"));
+        //         sidebar.show();
+        //     } else {
+        //         const full = document.getElementById("fullSidebar");
+        //         const mini = document.getElementById("miniMenu");
+
+        //         if (isMini) {
+        //             alert("jjjj");
+        //             // Show full sidebar
+        //             full.classList.remove("d-none");
+        //             mini.classList.add("d-none");
+        //             mini.classList.remove("d-flex");
+        //         } else {
+        //             // Show mini sidebar
+        //             full.classList.add("d-none");
+        //             mini.classList.remove("d-none");
+        //             mini.classList.add("d-flex");
+        //         }
+
+        //         isMini = !isMini;
+        //     }
+        // }
+
+
+        //         let isMini = false;
+
+        // function handleMenuToggle() {
+        //   const isMobile = window.innerWidth < 576;
+
+        //   if (isMobile) {
+        //     const sidebar = new bootstrap.Offcanvas(document.getElementById("mobileSidebar"));
+        //     sidebar.show();
+        //   } else {
+        //     const full = document.getElementById("fullSidebar");
+        //     const mini = document.getElementById("miniMenu");
+
+        //     if (isMini) {
+        //       // Show full sidebar
+        //       full.classList.remove("d-none");
+        //       mini.classList.add("d-none");
+        //       mini.classList.remove("d-flex");
+        //     } else {
+        //       // Show mini sidebar
+        //       full.classList.add("d-none");
+        //       mini.classList.remove("d-none");
+        //       mini.classList.add("d-flex");
+        //     }
+
+        //     isMini = !isMini;
+        //   }
+        // }
+        window.addEventListener('DOMContentLoaded', () => {
+            if (window.innerWidth >= 576) {
+                document.getElementById("fullSidebar").classList.remove("d-none");
+                document.getElementById("miniMenu").classList.add("d-none");
+                isMini = false;
+            }
+        });
+
+
+        // let isMini = false;
+
+        // function handleMenuToggle() {
+        //   const isMobile = window.innerWidth < 576;
+        //   const full = document.getElementById("fullSidebar");
+        //   const mini = document.getElementById("miniMenu");
+
+        //   if (isMobile) {
+        //     const sidebar = new bootstrap.Offcanvas(document.getElementById("mobileSidebar"));
+        //     sidebar.show();
+        //   } else {
+        //     if (isMini) {
+        //       // Show full, hide mini
+        //       full.classList.remove("d-none");
+        //       mini.classList.add("d-none");
+        //         videoContent.classList.remove("col-md-11");
+        //   videoContent.classList.add("col-md-10");
+
+        //     } else {
+        //       // Show mini, hide full
+        //       full.classList.add("d-none");
+        //       mini.classList.remove("d-none");
+        //         videoContent.classList.remove("col-md-10");
+        //   videoContent.classList.add("col-md-11");
+
+        //     }
+        //     isMini = !isMini;
+        //   }
+        // }
+
+
+
+        let isMini = false;
+
+        function handleMenuToggle() {
+            const isMobile = window.innerWidth < 576;
+
+            if (isMobile) {
+                const sidebar = new bootstrap.Offcanvas(document.getElementById("mobileSidebar"));
+                sidebar.show();
+            } else {
+                const full = document.getElementById("fullSidebar");
+                const mini = document.getElementById("miniMenu");
+                const wrapper = document.getElementById("sidebar");
+
+                if (isMini) {
+                    // Show full sidebar
+                    wrapper.style.width = "200px";
+                    full.classList.remove("d-none");
+                    mini.classList.add("d-none");
+                } else {
+                    // Show mini menu
+                    wrapper.style.width = "70px";
+                    full.classList.add("d-none");
+                    mini.classList.remove("d-none");
+                    mini.classList.add("d-flex");
+                }
+
+                isMini = !isMini;
+            }
+        }
+
+        // ,,,,,,
+        // let isMini = false;
+
+        // function handleMenuToggle() {
+
+
+        //      const isMobile = window.innerWidth < 576;
+
+        //             if (isMobile) {
+        //                 const sidebar = new bootstrap.Offcanvas(document.getElementById("mobileSidebar"));
+        //                 sidebar.show();
+        //             } else {
+
+        //   const full = document.getElementById("fullSidebar");
+        //   const mini = document.getElementById("miniMenu");
+
+        //   if (isMini) {
+        //     // Show full sidebar
+        //     full.classList.remove("d-none");
+        //     mini.classList.add("d-none");
+        //   } else {
+        //     // Show mini sidebar
+        //     full.classList.add("d-none");
+        //     mini.classList.remove("d-none");
+        //   }
+
+        //   isMini = !isMini;
+        //    }
+        // |}
+
+        function hidemobilepopup() {
+            const offcanvasEl = document.getElementById('mobileSidebar');
+            const offcanvas = bootstrap.Offcanvas.getInstance(offcanvasEl) || new bootstrap.Offcanvas(offcanvasEl);
+            offcanvas.hide();
+        }
+
+    </script>
+
+</body>
+
+</html>
